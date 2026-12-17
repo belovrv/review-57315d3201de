@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#101419">
+<title>Закрытая галерея</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<script defer src="./app.js"></script>
+</head><body>
+<section id="entry">
+<form id="unlock" autocomplete="off">
+<img id="wire" src="./mark.svg" alt="" width="202" height="181">
+<h1>Закрытая галерея</h1>
+<label for="password">Пароль</label>
+<div class="passbox"><input id="password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none" aria-describedby="message">
+<button id="eye" type="button" aria-label="Показать пароль" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/><path d="M3 3L21 21"/></svg></button></div>
+<button id="enter">Открыть галерею</button>
+<div id="message" role="status" aria-live="polite"></div>
+<noscript>Для расшифровки в браузере нужен JavaScript.</noscript>
+</form></section>
+<main id="gallery" hidden>
+<header><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35"><ellipse cx="16" cy="16" rx="14" ry="14"/><ellipse cx="16" cy="16" rx="7" ry="14"/><path d="M2 16H30M16 2V30M4 9Q16 12 28 9M4 23Q16 20 28 23"/></svg> GNM Head v4 <span style="font-weight:400;color:var(--gray)">/ Same Person</span></div>
+<div class="links"><button class="file" id="heads">Все модели</button><button class="file" id="summary">Серии CSV</button><button class="file" id="frames">Кадры CSV</button><button id="lock">Выйти</button></div>
+</header>
+<nav aria-label="Серия"></nav>
+<div class="bar"><div id="metrics"></div><div class="links"><button class="file" id="obj">Модель OBJ</button><button class="file" id="json">Параметры JSON</button><button class="file" id="npz">Данные NPZ</button><button class="file" id="sheet">Превью JPG</button></div></div>
+<div id="grid"></div>
+<footer><span>Выберите снимок для увеличения. Стрелки на клавиатуре переключают ракурсы, Esc закрывает просмотр.</span><span>Ошибка — среднее взвешенное расстояние до точек GLR в пикселях исходного фото.</span></footer>
+</main>
+<div role="status" id="notice" hidden></div>
+<dialog id="viewer" aria-label="Просмотр кадра">
+<div class="detailhead"><div id="filename"></div>
+<div class="links"><button id="prev" aria-label="Предыдущий кадр">←</button><button id="next" aria-label="Следующий кадр">→</button><button id="zoom">100%</button><button id="open">Скачать PNG</button><button id="close">Закрыть</button></div></div>
+<div id="detailpic"><div id="loading" role="status"></div><img id="full" alt="" hidden></div>
+</dialog></body></html>
